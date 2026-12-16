@@ -1,0 +1,12 @@
+# Compiled binaries and intermediate files
+**/bin/*
+!**/bin/.gitkeep
+*.o
+*.so
+*.dll
+*.exe
+*.c
+
+# Runtime output (keep directory in Git)
+**/output/*
+!**/output/.gitkeep

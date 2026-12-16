@@ -1,0 +1,47 @@
+name: PAYGUARD - build and test
+
+on:
+  push:
+    paths:
+      - 'PAYGUARD/**'
+      - '.github/workflows/payguard-build.yml'
+  pull_request:
+    paths:
+      - 'PAYGUARD/**'
+      - '.github/workflows/payguard-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  payguard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install GnuCOBOL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnucobol
+
+      - name: Show compiler version
+        run: cobc --version
+
+      - name: Compile PAYGUARD
+        run: bash build.sh
+        working-directory: PAYGUARD
+
+      - name: Run integration tests
+        run: make test
+        working-directory: PAYGUARD
+
+      - name: Upload Linux executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: PAYGUARD-linux-x86_64
+          path: PAYGUARD/bin/PAYGUARD
+          if-no-files-found: error
+          retention-days: 30

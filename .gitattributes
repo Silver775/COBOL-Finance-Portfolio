@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.cbl text eol=lf
+*.sh text eol=lf
+*.jcl text eol=lf
+*.md text eol=lf

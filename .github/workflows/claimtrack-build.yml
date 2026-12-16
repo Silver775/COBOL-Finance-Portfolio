@@ -1,0 +1,47 @@
+name: CLAIMTRACK - build and test
+
+on:
+  push:
+    paths:
+      - 'CLAIMTRACK/**'
+      - '.github/workflows/claimtrack-build.yml'
+  pull_request:
+    paths:
+      - 'CLAIMTRACK/**'
+      - '.github/workflows/claimtrack-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  claimtrack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install GnuCOBOL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnucobol
+
+      - name: Show compiler version
+        run: cobc --version
+
+      - name: Compile CLAIMTRACK
+        run: bash build.sh
+        working-directory: CLAIMTRACK
+
+      - name: Run integration tests
+        run: make test
+        working-directory: CLAIMTRACK
+
+      - name: Upload Linux executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: CLAIMTRACK-linux-x86_64
+          path: CLAIMTRACK/bin/CLAIMTRACK
+          if-no-files-found: error
+          retention-days: 30
