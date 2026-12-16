@@ -1,0 +1,47 @@
+name: LOANSCH - build and test
+
+on:
+  push:
+    paths:
+      - 'LOANSCH/**'
+      - '.github/workflows/loansch-build.yml'
+  pull_request:
+    paths:
+      - 'LOANSCH/**'
+      - '.github/workflows/loansch-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  loansch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install GnuCOBOL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnucobol
+
+      - name: Show compiler version
+        run: cobc --version
+
+      - name: Compile LOANSCH
+        run: bash build.sh
+        working-directory: LOANSCH
+
+      - name: Run integration tests
+        run: make test
+        working-directory: LOANSCH
+
+      - name: Upload Linux executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: LOANSCH-linux-x86_64
+          path: LOANSCH/bin/LOANSCH
+          if-no-files-found: error
+          retention-days: 30

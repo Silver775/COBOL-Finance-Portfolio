@@ -12,6 +12,9 @@ Portfolio of small COBOL batch applications inspired by operational problems in 
 | PAYGUARD | Duplicate payment and retry detection | [ES](PAYGUARD/README.md) · [EN](PAYGUARD/README.en.md) |
 | CLAIMTRACK | Claims and chargeback tracking | [ES](CLAIMTRACK/README.md) · [EN](CLAIMTRACK/README.en.md) |
 | SEPACHECK | SEPA payment order pre-validation | [ES](SEPACHECK/README.md) · [EN](SEPACHECK/README.en.md) |
+| INTACCR | Daily interest accrual with day-count conventions | [ES](INTACCR/README.md) · [EN](INTACCR/README.en.md) |
+| LOANSCH | Loan amortization schedule generator | [ES](LOANSCH/README.md) · [EN](LOANSCH/README.en.md) |
+| LIMITMON | Credit-limit and FX exposure monitoring | [ES](LIMITMON/README.md) · [EN](LIMITMON/README.en.md) |
 
 ## Build and test
 
@@ -21,7 +24,7 @@ Requires [GnuCOBOL](https://gnucobol.sourceforge.io/) 3.x (`cobc` on `PATH`) and
 ./build-all.sh
 ```
 
-This compiles all four applications and runs their integration test suites. To work on a single project:
+This compiles all seven applications and runs their integration test suites. To work on a single project:
 
 ```bash
 cd SEPACHECK
@@ -39,6 +42,9 @@ Dedicated workflows compile and test each application on Ubuntu when its project
 - `.github/workflows/payguard-build.yml` — PAYGUARD
 - `.github/workflows/claimtrack-build.yml` — CLAIMTRACK
 - `.github/workflows/sepacheck-build.yml` — SEPACHECK
+- `.github/workflows/intaccr-build.yml` — INTACCR
+- `.github/workflows/loansch-build.yml` — LOANSCH
+- `.github/workflows/limitmon-build.yml` — LIMITMON
 
 Successful runs upload the corresponding Linux executable as a workflow artifact. A Linux executable produced by GnuCOBOL is not a z/OS load module and is not portable across platforms.
 

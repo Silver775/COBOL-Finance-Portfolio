@@ -12,6 +12,9 @@ Portfolio de pequeñas aplicaciones batch en COBOL inspiradas en problemas opera
 | PAYGUARD | Detección de pagos duplicados y reintentos | [ES](PAYGUARD/README.md) · [EN](PAYGUARD/README.en.md) |
 | CLAIMTRACK | Seguimiento de reclamaciones y contracargos | [ES](CLAIMTRACK/README.md) · [EN](CLAIMTRACK/README.en.md) |
 | SEPACHECK | Prevalidación de órdenes de pago SEPA | [ES](SEPACHECK/README.md) · [EN](SEPACHECK/README.en.md) |
+| INTACCR | Devengo diario de intereses con convenciones de días | [ES](INTACCR/README.md) · [EN](INTACCR/README.en.md) |
+| LOANSCH | Generador de calendarios de amortización de préstamos | [ES](LOANSCH/README.md) · [EN](LOANSCH/README.en.md) |
+| LIMITMON | Monitorización de límites de crédito y exposición con divisas | [ES](LIMITMON/README.md) · [EN](LIMITMON/README.en.md) |
 
 ## Compilación y pruebas
 
@@ -21,7 +24,7 @@ Requiere [GnuCOBOL](https://gnucobol.sourceforge.io/) 3.x (`cobc` en `PATH`) y B
 ./build-all.sh
 ```
 
-El script compila las cuatro aplicaciones y ejecuta sus suites de pruebas de integración. Para trabajar con un solo proyecto:
+El script compila las siete aplicaciones y ejecuta sus suites de pruebas de integración. Para trabajar con un solo proyecto:
 
 ```bash
 cd SEPACHECK
@@ -39,6 +42,9 @@ Hay un workflow dedicado por aplicación que compila y prueba el proyecto en Ubu
 - `.github/workflows/payguard-build.yml` — PAYGUARD
 - `.github/workflows/claimtrack-build.yml` — CLAIMTRACK
 - `.github/workflows/sepacheck-build.yml` — SEPACHECK
+- `.github/workflows/intaccr-build.yml` — INTACCR
+- `.github/workflows/loansch-build.yml` — LOANSCH
+- `.github/workflows/limitmon-build.yml` — LIMITMON
 
 Si la ejecución termina correctamente, se publica el ejecutable Linux correspondiente como artefacto. Un ejecutable Linux generado por GnuCOBOL no es un módulo de carga z/OS ni es portable entre plataformas.
 
