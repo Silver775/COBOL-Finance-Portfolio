@@ -15,6 +15,9 @@ Portfolio of small COBOL batch applications inspired by operational problems in 
 | INTACCR | Daily interest accrual with day-count conventions | [ES](INTACCR/README.md) · [EN](INTACCR/README.en.md) |
 | LOANSCH | Loan amortization schedule generator | [ES](LOANSCH/README.md) · [EN](LOANSCH/README.en.md) |
 | LIMITMON | Credit-limit and FX exposure monitoring | [ES](LIMITMON/README.md) · [EN](LIMITMON/README.en.md) |
+| STLMTNET | Payment-obligation netting by counterparty and currency | [ES](STLMTNET/README.md) · [EN](STLMTNET/README.en.md) |
+| TAXWITH | Withholding tax on income payments | [ES](TAXWITH/README.md) · [EN](TAXWITH/README.en.md) |
+| ARAGING | Accounts receivable aging by customer | [ES](ARAGING/README.md) · [EN](ARAGING/README.en.md) |
 
 ## Build and test
 
@@ -24,7 +27,7 @@ Requires [GnuCOBOL](https://gnucobol.sourceforge.io/) 3.x (`cobc` on `PATH`) and
 ./build-all.sh
 ```
 
-This compiles all seven applications and runs their integration test suites. To work on a single project:
+This compiles all ten applications and runs their integration test suites. To work on a single project:
 
 ```bash
 cd SEPACHECK
@@ -45,6 +48,9 @@ Dedicated workflows compile and test each application on Ubuntu when its project
 - `.github/workflows/intaccr-build.yml` — INTACCR
 - `.github/workflows/loansch-build.yml` — LOANSCH
 - `.github/workflows/limitmon-build.yml` — LIMITMON
+- `.github/workflows/stlmtnet-build.yml` — STLMTNET
+- `.github/workflows/taxwith-build.yml` — TAXWITH
+- `.github/workflows/araging-build.yml` — ARAGING
 
 Successful runs upload the corresponding Linux executable as a workflow artifact. A Linux executable produced by GnuCOBOL is not a z/OS load module and is not portable across platforms.
 

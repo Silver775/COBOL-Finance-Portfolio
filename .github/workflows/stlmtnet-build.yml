@@ -1,0 +1,47 @@
+name: STLMTNET - build and test
+
+on:
+  push:
+    paths:
+      - 'STLMTNET/**'
+      - '.github/workflows/stlmtnet-build.yml'
+  pull_request:
+    paths:
+      - 'STLMTNET/**'
+      - '.github/workflows/stlmtnet-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stlmtnet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install GnuCOBOL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnucobol
+
+      - name: Show compiler version
+        run: cobc --version
+
+      - name: Compile STLMTNET
+        run: bash build.sh
+        working-directory: STLMTNET
+
+      - name: Run integration tests
+        run: make test
+        working-directory: STLMTNET
+
+      - name: Upload Linux executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: STLMTNET-linux-x86_64
+          path: STLMTNET/bin/STLMTNET
+          if-no-files-found: error
+          retention-days: 30

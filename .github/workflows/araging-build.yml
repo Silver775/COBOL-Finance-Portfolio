@@ -1,0 +1,47 @@
+name: ARAGING - build and test
+
+on:
+  push:
+    paths:
+      - 'ARAGING/**'
+      - '.github/workflows/araging-build.yml'
+  pull_request:
+    paths:
+      - 'ARAGING/**'
+      - '.github/workflows/araging-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  araging:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install GnuCOBOL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnucobol
+
+      - name: Show compiler version
+        run: cobc --version
+
+      - name: Compile ARAGING
+        run: bash build.sh
+        working-directory: ARAGING
+
+      - name: Run integration tests
+        run: make test
+        working-directory: ARAGING
+
+      - name: Upload Linux executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: ARAGING-linux-x86_64
+          path: ARAGING/bin/ARAGING
+          if-no-files-found: error
+          retention-days: 30
