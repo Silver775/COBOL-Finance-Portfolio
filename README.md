@@ -18,6 +18,9 @@ Portfolio of small COBOL batch applications inspired by operational problems in 
 | STLMTNET | Payment-obligation netting by counterparty and currency | [ES](STLMTNET/README.md) · [EN](STLMTNET/README.en.md) |
 | TAXWITH | Withholding tax on income payments | [ES](TAXWITH/README.md) · [EN](TAXWITH/README.en.md) |
 | ARAGING | Accounts receivable aging by customer | [ES](ARAGING/README.md) · [EN](ARAGING/README.en.md) |
+| FEEBILL | Monthly account fee billing | [ES](FEEBILL/README.md) · [EN](FEEBILL/README.en.md) |
+| ECLPROV | Expected credit loss provisioning by risk stage | [ES](ECLPROV/README.md) · [EN](ECLPROV/README.en.md) |
+| CASHFLOW | Liquidity forecast and running balance by account | [ES](CASHFLOW/README.md) · [EN](CASHFLOW/README.en.md) |
 
 ## Build and test
 
@@ -27,7 +30,7 @@ Requires [GnuCOBOL](https://gnucobol.sourceforge.io/) 3.x (`cobc` on `PATH`) and
 ./build-all.sh
 ```
 
-This compiles all ten applications and runs their integration test suites. To work on a single project:
+This compiles all thirteen applications and runs their integration test suites. To work on a single project:
 
 ```bash
 cd SEPACHECK
@@ -51,6 +54,9 @@ Dedicated workflows compile and test each application on Ubuntu when its project
 - `.github/workflows/stlmtnet-build.yml` — STLMTNET
 - `.github/workflows/taxwith-build.yml` — TAXWITH
 - `.github/workflows/araging-build.yml` — ARAGING
+- `.github/workflows/feebill-build.yml` — FEEBILL
+- `.github/workflows/eclprov-build.yml` — ECLPROV
+- `.github/workflows/cashflow-build.yml` — CASHFLOW
 
 Successful runs upload the corresponding Linux executable as a workflow artifact. A Linux executable produced by GnuCOBOL is not a z/OS load module and is not portable across platforms.
 

@@ -1,0 +1,47 @@
+name: FEEBILL - build and test
+
+on:
+  push:
+    paths:
+      - 'FEEBILL/**'
+      - '.github/workflows/feebill-build.yml'
+  pull_request:
+    paths:
+      - 'FEEBILL/**'
+      - '.github/workflows/feebill-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  feebill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install GnuCOBOL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnucobol
+
+      - name: Show compiler version
+        run: cobc --version
+
+      - name: Compile FEEBILL
+        run: bash build.sh
+        working-directory: FEEBILL
+
+      - name: Run integration tests
+        run: make test
+        working-directory: FEEBILL
+
+      - name: Upload Linux executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: FEEBILL-linux-x86_64
+          path: FEEBILL/bin/FEEBILL
+          if-no-files-found: error
+          retention-days: 30
